@@ -1,0 +1,29 @@
+rules:
+  - id: fips.disallowed.md5
+    message: MD5 usage is disallowed in FIPS contexts.
+    severity: ERROR
+    languages: [python, go, javascript, typescript, java, c, cpp]
+    patterns:
+      - pattern-either:
+          - pattern: hashlib.md5(...)
+          - pattern: crypto/md5
+          - pattern: MessageDigest.getInstance("MD5")
+          - pattern: EVP_md5
+  - id: fips.disallowed.sha1
+    message: SHA-1 usage may be disallowed except for legacy verification.
+    severity: WARNING
+    languages: [python, go, javascript, typescript, java, c, cpp]
+    patterns:
+      - pattern-either:
+          - pattern: hashlib.sha1(...)
+          - pattern: crypto/sha1
+          - pattern: MessageDigest.getInstance("SHA-1")
+          - pattern: EVP_sha1
+  - id: fips.disallowed.rc4
+    message: RC4 stream cipher is disallowed.
+    severity: ERROR
+    languages: [python, go, javascript, typescript, java, c, cpp]
+    patterns:
+      - pattern-either:
+          - pattern: RC4(...)
+          - pattern: ARC4(...)

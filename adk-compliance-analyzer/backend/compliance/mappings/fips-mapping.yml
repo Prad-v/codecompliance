@@ -1,0 +1,13 @@
+mappings:
+  - tool_rule_id: fips.disallowed.md5
+    requirement_id: FIPS-140-3:SP800-131A:Hash:MD5
+    evidence_template: "Found MD5 reference."
+    remediation_template: "Replace with SHA-256 or stronger; remove MD5 except legacy verify with documented justification."
+  - tool_rule_id: fips.disallowed.sha1
+    requirement_id: FIPS-140-3:SP800-131A:Hash:SHA1
+    evidence_template: "Found SHA-1 reference."
+    remediation_template: "Prefer SHA-256 or stronger; justify any SHA-1 use as legacy verification."
+  - tool_rule_id: fips.disallowed.rc4
+    requirement_id: FIPS-140-3:IG:Cipher:RC4
+    evidence_template: "Found RC4 usage."
+    remediation_template: "Use AES-GCM or another approved cipher mode in a validated crypto module."

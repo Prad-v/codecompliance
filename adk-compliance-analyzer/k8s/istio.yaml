@@ -1,0 +1,23 @@
+apiVersion: networking.istio.io/v1beta1
+kind: Gateway
+metadata:
+  name: compliance-gw
+  namespace: compliance
+spec:
+  selector: { istio: ingressgateway }
+  servers:
+    - port: { number: 80, name: http, protocol: HTTP }
+      hosts: ["compliance.example.com"]
+---
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: compliance-vs
+  namespace: compliance
+spec:
+  hosts: ["compliance.example.com"]
+  gateways: ["compliance/compliance-gw"]
+  http:
+    - match: [{ uri: { prefix: "/api" } }]
+      route: [{ destination: { host: api, port: { number: 80 } } }]
+    - route: [{ destination: { host: ui,  port: { number: 80 } } }]

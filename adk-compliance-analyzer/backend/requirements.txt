@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+pydantic==2.7.1
+sqlalchemy>=2.0.29
+alembic
+psycopg[binary]>=3.1
+python-dotenv
+pyyaml
+gitpython
+semgrep
+bandit
+requests

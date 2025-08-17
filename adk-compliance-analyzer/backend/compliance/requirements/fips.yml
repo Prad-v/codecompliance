@@ -1,0 +1,16 @@
+requirements:
+  - id: FIPS-140-3:SP800-131A:Hash:MD5
+    standard: FIPS-140-3
+    section: SP 800-131A
+    title: MD5 is disallowed except legacy verify
+    description: Applications should not use MD5 for cryptographic security; only legacy verification with justification.
+  - id: FIPS-140-3:SP800-131A:Hash:SHA1
+    standard: FIPS-140-3
+    section: SP 800-131A
+    title: SHA-1 restricted
+    description: SHA-1 is restricted; use SHA-256 or stronger for most purposes.
+  - id: FIPS-140-3:IG:Cipher:RC4
+    standard: FIPS-140-3
+    section: IG
+    title: RC4 prohibited
+    description: RC4 is prohibited in FIPS contexts.

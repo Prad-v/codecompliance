@@ -1,0 +1,6 @@
+FROM alpine:3.20
+RUN apk add --no-cache git jq bash curl nodejs npm python3 py3-pip go cargo rust
+RUN pip3 install semgrep bandit pip-audit gitleaks
+RUN npm -g i npm@latest pnpm yarn
+RUN go install golang.org/x/vuln/cmd/govulncheck@latest
+RUN cargo install cargo-audit
